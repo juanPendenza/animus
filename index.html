@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#8fabbf" />
+    <title>Animus</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,900&display=swap" />
+  </head>
+  <body>
+    <svg class="glass-defs" aria-hidden="true">
+      <filter id="glass-lens" filterUnits="userSpaceOnUse" x="0" y="0" color-interpolation-filters="sRGB">
+        <feImage x="0" y="0" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <main class="scene">
+      <h1 class="sr-only">Animus</h1>
+      <div class="view" aria-hidden="true">
+        <div class="plate">
+          <img class="photo" fetchpriority="high" src="/animus-1536.webp" srcset="/animus-1536.webp 1536w, /animus-2560.webp 2560w" sizes="max(100vw, 201vh)" width="1536" height="1024" alt="" decoding="async" />
+          <div class="monument">
+            <span class="metal"></span>
+            <span class="sky"></span>
+          </div>
+          <span class="mist"></span>
+          <img class="person" src="/animus-persona.webp" width="112" height="56" alt="" decoding="async" />
+        </div>
+      </div>
+      <canvas class="trail" aria-hidden="true"></canvas>
+      <div class="info">
+        <div class="brand">
+          <a class="glass" href="https://portfolio-juan-dev.vercel.app/" target="_blank" rel="noopener">juan.dev</a>
+          <p class="tagline">Trabajamos en la oscuridad para servir a la luz</p>
+        </div>
+        <nav class="col" aria-labelledby="contacto">
+          <h2 id="contacto">Contacto</h2>
+          <ul>
+            <li><a href="mailto:juan.pablo.pendenza.22@gmail.com">Correo</a></li>
+            <li><a href="https://www.linkedin.com/in/juan-pablo-pendenza-241148291/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/juanPendenza" target="_blank" rel="noopener">GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="copy">© 2026 Animus</p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
