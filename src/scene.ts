@@ -1,31 +1,25 @@
-import { wordMask, mountMetalWord } from './metal';
+import { whenIdle } from './idle';
 
-export function mountScene(root: HTMLElement, word = 'Animus') {
-  const monument = root.querySelector<HTMLElement>('.monument')!;
+export function mountScene(root: HTMLElement) {
   const metal = root.querySelector<HTMLElement>('.metal')!;
+  const photo = root.querySelector<HTMLImageElement>('.photo')!;
   let unmount: (() => void) | undefined;
-  let maskUrl = '';
   let alive = true;
-  // el procesamiento de la máscara es pesado: solo cuando la escena se acerca a la pantalla
-  const io = new IntersectionObserver(async ([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    const mask = await wordMask(word);
+
+  // el recorte de la persona se vería suelto si apareciera antes que la foto
+  photo.decode().catch(() => {}).then(() => root.classList.add('has-photo'));
+
+  // la palabra ya se ve con el CSS; el metal es un adorno que llega después, sin frenar la carga
+  whenIdle(async () => {
     if (!alive) return;
-    maskUrl = URL.createObjectURL(await mask.convertToBlob({ type: 'image/png' }));
-    monument.style.setProperty('--ar', String(mask.width / mask.height));
-    monument.style.setProperty('--mask', `url(${maskUrl})`); // url() sin comillas: es una URL blob:
-    monument.classList.add('has-mask');
-    const off = await mountMetalWord(metal, mask);
+    const { mountMetalWord } = await import('./metal');
+    const off = await mountMetalWord(metal, new URL(`${import.meta.env.BASE_URL}palabra-metal.webp`, document.baseURI).href);
     if (alive) unmount = off;
     else off();
-  }, { rootMargin: '400px' });
-  io.observe(root);
+  });
+
   return function cleanup() {
     alive = false;
-    io.disconnect();
     unmount?.();
-    if (maskUrl) URL.revokeObjectURL(maskUrl);
   };
 }
-

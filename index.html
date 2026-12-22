@@ -5,7 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#8fabbf" />
     <title>Animus</title>
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,900&display=swap" />
+    <link rel="preload" as="image" href="/palabra-mascara.webp" type="image/webp" fetchpriority="high" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <!-- la fuente no frena el primer dibujo: se aplica al llegar -->
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap" /></noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Animus",
+        "url": "https://juanpendenza.github.io/animus/",
+        "description": "Trabajamos en la oscuridad para servir a la luz",
+        "inLanguage": "es",
+        "author": {
+          "@type": "Person",
+          "name": "juan.dev",
+          "url": "https://portfolio-juan-dev.vercel.app/",
+          "email": "mailto:juan.pablo.pendenza.22@gmail.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/juan-pablo-pendenza-241148291/",
+            "https://github.com/juanPendenza"
+          ]
+        }
+      }
+    </script>
   </head>
   <body>
     <svg class="glass-defs" aria-hidden="true">

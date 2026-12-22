@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Genera las dos imágenes de la palabra del monumento. Con `npm run dev`, abre
+     /herramientas/palabra.html?palabra=Animus, descarga los dos PNG, conviértelos a WebP sin
+     pérdida, guárdalos en public/ y copia sus medidas al aspect-ratio de .monument en scene.css.
+     No forma parte del sitio publicado. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Generar la palabra</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@900&display=swap" />
+  </head>
+  <body>
+    <pre id="salida">Procesando…</pre>
+    <script type="module" src="./palabra.ts"></script>
+  </body>
+</html>

@@ -52,16 +52,14 @@
 .monument {
   position: absolute;
   z-index: 1;
-  visibility: hidden; /* hasta que el JS grabe --ar y --mask: sin la máscara, el reflejo cubriría la caja entera */
   left: 50%;
   top: calc(var(--hz) * 100%);
   width: min(42%, 98cqw);
-  aspect-ratio: var(--ar); /* ancho/alto de la máscara de la palabra, grabado por el JS */
+  aspect-ratio: 1538 / 560; /* las medidas de palabra-mascara.webp */
   transform: translate(-50%, -75.4%);
   -webkit-mask-image: linear-gradient(to top, transparent 24%, rgba(0, 0, 0, 0.5) 26.5%, #000 31%);
   mask-image: linear-gradient(to top, transparent 24%, rgba(0, 0, 0, 0.5) 26.5%, #000 31%);
 }
-.monument.has-mask { visibility: visible; }
 .metal { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1); filter: saturate(0.94) brightness(0.9) contrast(1.08) drop-shadow(0 0 1px rgba(24, 52, 72, 0.7)) drop-shadow(0 4px 14px rgba(34, 66, 88, 0.45)); }
 .metal.is-ready { opacity: 1; }
 .metal > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -72,8 +70,8 @@
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(180deg, #2f5670 18%, #6f97ae 46%, #2c5a76 70%, #5d8aa3 76%);
-  -webkit-mask: var(--mask) center / 100% 100% no-repeat;
-  mask: var(--mask) center / 100% 100% no-repeat;
+  -webkit-mask: url('/palabra-mascara.webp') center / 100% 100% no-repeat;
+  mask: url('/palabra-mascara.webp') center / 100% 100% no-repeat;
   mix-blend-mode: soft-light;
   opacity: 0.85;
 }
@@ -92,8 +90,8 @@
 }
 /* la cabeza y los hombros de la persona delante de la base del monumento (coordenadas de la foto de 1536 × 1024) */
 .person { position: absolute; z-index: 2; left: calc(696 / 1536 * 100%); top: calc(608 / 1024 * 100%); width: calc(112 / 1536 * 100%); height: auto; visibility: hidden; }
-/* solo hace falta cuando hay letras detrás; antes se vería suelto si la foto aún no cargó */
-.monument.has-mask ~ .person { visibility: visible; }
+/* aparece junto con la foto (scene.ts): antes se vería suelto */
+.has-photo .person { visibility: visible; }
 
 /* la malla que despierta el ratón (trail.ts): sobre la escena y debajo del texto */
 .trail { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
@@ -114,6 +112,13 @@
 .col ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .col a { font-size: 14.5px; color: rgba(15, 28, 39, 0.78); transition: color 0.2s; }
 .col a:hover { color: #0f1c27; }
+/* en pantallas táctiles, cada enlace ocupa 44 px de alto y al menos 44 de ancho */
+@media (pointer: coarse) {
+  .col h2 { margin-bottom: 0; }
+  .col ul { gap: 0; margin-bottom: -12px; }
+  .col a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding-right: 16px; }
+  .col li { display: flex; }
+}
 .copy { grid-column: 1 / -1; justify-self: center; margin: 0; font-size: 13.5px; color: rgba(15, 28, 39, 0.74); }
 
 /* celular: la marca arriba, el contacto abajo y la escena en el medio, todo en una pantalla */
